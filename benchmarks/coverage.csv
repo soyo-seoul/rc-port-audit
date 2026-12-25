@@ -1,0 +1,4 @@
+file,parsed,tested,under_4,over_45,in_size_over_8_ports,max_n_tested,max_ports_tested
+caravel_clocking.nom.spef,339,110,210,5,14,14,8
+i2c.spef,945,330,578,2,35,21,8
+user_proj_example.nom.spef,758,140,567,17,34,17,8
