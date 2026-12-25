@@ -1,6 +1,6 @@
 # Post-layout DC benchmark
 
-Local work by soyo-seoul. The [source manifest](sources.csv) pins public
+Work by soyo-seoul. The [source manifest](sources.csv) pins public
 SPEF files by Git commit and SHA-256. No design files are redistributed.
 These are parasitic extraction results from designs, not chip measurements.
 

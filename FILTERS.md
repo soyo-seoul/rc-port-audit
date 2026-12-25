@@ -1,6 +1,6 @@
 # Floating-point filters for terminal DC resistance
 
-Local experiments by soyo-seoul. The exact reducer remains the reference.
+Experiments by soyo-seoul. The exact reducer remains the reference.
 All methods use the same exact budget, sorting and protected ports. The
 floating-point step decides whether a proposed short stays within the
 original budget for every terminal pair. It does not replace the exact

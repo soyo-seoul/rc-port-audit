@@ -1,6 +1,20 @@
 # RC port audit
 
-Local research prototype by **soyo-seoul**. Python 3.10+, standard library at runtime.
+**[soyo-seoul](https://github.com/soyo-seoul) · [v0.1.0](https://github.com/soyo-seoul/rc-port-audit/releases/tag/v0.1.0)** · [Credit and scope](CREDIT.md) · [Citation](CITATION.cff)
+
+Short small resistors while limiting the cumulative loss in effective DC resistance
+between every pair of protected terminals. Each proposed merge is compared with
+the original network. A second solver independently checks the final result.
+
+In [580 extracted resistor trees](benchmarks/README.md), both floating-point
+filters matched the exact reducer at 1% and 10% budgets. The greedy reducer
+removed 46 of 4,402 nodes at 1% and 296 at 10%. These measurements cover
+DC only. Use the exact path for reference and read the [numerical assumptions](FILTERS.md)
+before trying either experimental filter.
+
+## Installation
+
+Python 3.10+, standard library at runtime.
 Install from this directory with `python -m pip install .`.
 
 ## Example
@@ -46,6 +60,14 @@ solver. Codex integrated the modules and aligned their numeric conventions.
 
 ## Reproduce the cross-checks
 
+Run `python verify_release.py` from the source checkout for the complete
+unit suite. One test skips when the three external SPEF inputs are missing.
+See [input hashes and instructions](benchmarks/README.md) to include it.
+Use `python verify_release.py --require-spef` to require all three files.
+The recorded release tests used CPython 3.13.14 on Windows.
+
+For just the original reducer and independent solver, run
+
     python -m unittest rc_port_audit.reducer rc_port_audit.oracle test_opus test_neon
 
 Includes 200 seeded small random networks and exact boundary tests.
@@ -58,7 +80,7 @@ The random integration test additionally compares resistor rewiring.
 Use `from rc_port_audit import reduce_incremental` and substitute
 `reduce_incremental(*args)` in the example. This opt-in method uses exact
 integer matrix updates and may be slower on heterogeneous resistance values.
-See the [proof and limitations](INCREMENTAL.md). Run the full suite and
+See the [proof and limitations](INCREMENTAL.md). Run the incremental checks and
 the timing comparison from this checkout with
 
     python -m unittest rc_port_audit.reducer rc_port_audit.oracle rc_port_audit.incremental rc_port_audit.inc_neon test_neon test_opus test_incremental_neon test_incremental_opus

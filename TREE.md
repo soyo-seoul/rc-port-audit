@@ -1,6 +1,6 @@
 # Maximum-cardinality contractions on resistor trees
 
-Local research by soyo-seoul. Claude Opus 5.6 Max returned the optimizer
+Research by soyo-seoul. Claude Opus 5.6 Max returned the optimizer
 and Gemini Neon High provided a separate path-based verification harness.
 The design uses the tree dynamic programming idea in the research prompt.
 [Bernstein et al., section 4.1](https://arxiv.org/pdf/1705.04544#page=12)

@@ -27,6 +27,8 @@ class SpefAudit(unittest.TestCase):
             return parse_spef(path)[0]
 
     def test_published_files(self):
+        if not any((Path("..") / f).exists() for f in FILES):
+            self.skipTest("see benchmarks/README.md for external SPEF inputs")
         for fname, (sha, total, window) in FILES.items():
             with self.subTest(fname):
                 path = Path("..") / fname

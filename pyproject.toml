@@ -4,10 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rc-port-audit"
-version = "0.1.0.dev2"
+version = "0.1.0"
 authors = [{name="soyo-seoul"}]
-description = "Local reference checks for terminal DC resistances during RC network contraction"
+description = "Reference checks for terminal DC resistances during RC network contraction"
 requires-python = ">=3.10"
+
+[project.urls]
+Repository = "https://github.com/soyo-seoul/rc-port-audit"
+Release = "https://github.com/soyo-seoul/rc-port-audit/releases/tag/v0.1.0"
 
 [tool.setuptools]
 packages = ["rc_port_audit"]

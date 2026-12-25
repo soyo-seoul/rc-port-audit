@@ -1,6 +1,6 @@
 # Multi-terminal screening experiment
 
-Local research by soyo-seoul. The CLI used Opus 5 for the initial prototype
+Research by soyo-seoul. The CLI used Opus 5 for the initial prototype
 after a model fallback. Opus 5.6 Max and Gemini Neon High independently
 identified three issues. Codex integrated fixes to use active representatives,
 reject disconnected networks and invalidate stale commitments. The second
