@@ -1,0 +1,12 @@
+Standalone tests:
+  greedy_ce_1pct beta=1/100: opt=2 exact=2 greedy=1 bl=1 bl_ok=True ok=True
+  greedy_ce_10pct beta=1/10: opt=2 exact=2 greedy=1 bl=1 bl_ok=True ok=True
+  off_backbone beta=1/100: opt=2 exact=2 greedy=2 bl=2 bl_ok=True ok=True
+SPEF ../user_proj_example.nom.spef: total=758 window_trees=140 meta={'total_d': 758, 'r_scale': Fraction(1, 1), 'cap_omitted': 15419, 'losses': Counter()}
+beta=1/100: trees=140 opt_ok=140/140 bl_ok=140/140 exact<=10=118/118 gain=0 tie=140 reg=0 shorts=26vs26 (+0) t_opt=0.006s t_bl=0.165s
+  strict_gain: []
+  no_regression: ('PASS', ['_050_(n=6,p=4,0=0)', '_055_(n=8,p=5,0=0)'])
+beta=1/10: trees=140 opt_ok=140/140 bl_ok=140/140 exact<=10=118/118 gain=0 tie=140 reg=0 shorts=135vs135 (+0) t_opt=0.006s t_bl=0.161s
+  strict_gain: []
+  no_regression: ('PASS', ['_050_(n=6,p=4,0=0)', '_055_(n=8,p=5,0=0)'])
+Total elapsed: 0.752s

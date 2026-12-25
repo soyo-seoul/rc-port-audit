@@ -1,0 +1,12 @@
+Standalone tests:
+  greedy_ce_1pct beta=1/100: opt=2 exact=2 greedy=1 bl=1 bl_ok=True ok=True
+  greedy_ce_10pct beta=1/10: opt=2 exact=2 greedy=1 bl=1 bl_ok=True ok=True
+  off_backbone beta=1/100: opt=2 exact=2 greedy=2 bl=2 bl_ok=True ok=True
+SPEF ../i2c.spef: total=945 window_trees=330 meta={'total_d': 945, 'r_scale': Fraction(1, 1), 'cap_omitted': 20965, 'losses': Counter()}
+beta=1/100: trees=330 opt_ok=330/330 bl_ok=330/330 exact<=10=266/266 gain=0 tie=330 reg=0 shorts=20vs20 (+0) t_opt=0.016s t_bl=0.830s
+  strict_gain: []
+  no_regression: ('PASS', ['_0031_(n=4,p=2,0=0)', '_0067_(n=4,p=2,0=0)'])
+beta=1/10: trees=330 opt_ok=330/330 bl_ok=330/330 exact<=10=266/266 gain=0 tie=330 reg=0 shorts=142vs142 (+0) t_opt=0.016s t_bl=0.805s
+  strict_gain: []
+  no_regression: ('PASS', ['_0031_(n=4,p=2,0=0)', '_0067_(n=4,p=2,0=0)'])
+Total elapsed: 1.806s

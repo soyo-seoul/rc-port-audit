@@ -1,0 +1,12 @@
+Standalone tests:
+  greedy_ce_1pct beta=1/100: opt=2 exact=2 greedy=1 bl=1 bl_ok=True ok=True
+  greedy_ce_10pct beta=1/10: opt=2 exact=2 greedy=1 bl=1 bl_ok=True ok=True
+  off_backbone beta=1/100: opt=2 exact=2 greedy=2 bl=2 bl_ok=True ok=True
+SPEF ../caravel_clocking.nom.spef: total=339 window_trees=110 meta={'total_d': 339, 'r_scale': Fraction(1, 1), 'cap_omitted': 6259, 'losses': Counter()}
+beta=1/100: trees=110 opt_ok=110/110 bl_ok=110/110 exact<=10=97/97 gain=0 tie=110 reg=0 shorts=0vs0 (+0) t_opt=0.005s t_bl=0.224s
+  strict_gain: []
+  no_regression: ('PASS', ['core_clk(n=4,p=3,0=0)', 'ext_clk(n=4,p=3,0=0)'])
+beta=1/10: trees=110 opt_ok=110/110 bl_ok=110/110 exact<=10=97/97 gain=0 tie=110 reg=0 shorts=19vs19 (+0) t_opt=0.005s t_bl=0.218s
+  strict_gain: []
+  no_regression: ('PASS', ['core_clk(n=4,p=3,0=0)', 'ext_clk(n=4,p=3,0=0)'])
+Total elapsed: 0.499s
