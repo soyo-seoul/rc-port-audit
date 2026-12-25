@@ -1,0 +1,13 @@
+test_identity ok
+test_shortcut_counterexample ok: 3/4 > 5/12
+test_lam_bound ok
+test_agreement ok
+batch=False grid 5x5 n=25 k=6 pairs=15 beta=1/4 cands=12
+  filter      accepted=3 preprocess={'factorizations': 0, 'rhs': 0, 'pairs': 0} screen={'factorizations': 25, 'rhs': 25, 'pairs': 89}
+  exhaustive  accepted=3 work={'factorizations': 13, 'rhs': 78, 'pairs': 195}
+batch=False grid 6x6 n=36 k=6 pairs=15 beta=1/4 cands=12
+  filter      accepted=4 preprocess={'factorizations': 0, 'rhs': 0, 'pairs': 0} screen={'factorizations': 26, 'rhs': 26, 'pairs': 124}
+  exhaustive  accepted=4 work={'factorizations': 13, 'rhs': 78, 'pairs': 195}
+batch=True grid 6x6 n=36 k=6 pairs=15 beta=1/4 cands=12
+  filter      accepted=4 preprocess={'factorizations': 0, 'rhs': 0, 'pairs': 0} screen={'factorizations': 13, 'rhs': 18, 'pairs': 139}
+  exhaustive  accepted=4 work={'factorizations': 13, 'rhs': 78, 'pairs': 195}

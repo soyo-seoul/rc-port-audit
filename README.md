@@ -81,3 +81,12 @@ and two experimental implementations. Reproduce the filter tests with
 
     python -m unittest rc_port_audit.filter_neon rc_port_audit.filter_opus test_filter_neon test_filter_opus
     python benchmark_filters.py
+
+## Additional research experiments
+
+- [Extracted DC networks](benchmarks/README.md) covers 580 selected SPEF nets.
+- [Tree optimizer](TREE.md) finds an optimal set of shorts on a tree.
+- [Multi-terminal screening](SCREEN.md) compares work counts on grids.
+
+The additional scripts are checkout-only experiments. They are outside the
+installable package. No external benchmark files are included.
