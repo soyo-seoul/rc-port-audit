@@ -16,7 +16,7 @@ if __name__ == "__main__":
     suite = loader.discover(".")
     suite.addTests(loader.loadTestsFromNames([
         "rc_port_audit." + name for name in (
-            "reducer", "oracle", "incremental", "inc_neon", "filter_neon", "filter_opus"
+            "reducer", "oracle", "incremental", "inc_neon", "filter_neon", "filter_opus", "exact_ac", "multiport", "ac_bound", "ac_reduce"
         )
     ] + ["tree_opt"]))
     result = unittest.TextTestRunner().run(suite)

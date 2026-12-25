@@ -1,6 +1,26 @@
 # RC port audit
 
-**[soyo-seoul](https://github.com/soyo-seoul) · [v0.1.0](https://github.com/soyo-seoul/rc-port-audit/releases/tag/v0.1.0)** · [Credit and scope](CREDIT.md) · [Citation](CITATION.cff)
+**[soyo-seoul](https://github.com/soyo-seoul) 쨌 [v0.2.0](https://github.com/soyo-seoul/rc-port-audit/releases/tag/v0.2.0)** 쨌 [Credit and scope](CREDIT.md) 쨌 [Citation](CITATION.cff)
+
+## New in 0.2.0
+
+[Continuous-band AC checks and automatic RC reduction](AC.md) add a
+separate AC interface. The AC model uses node 0 for ground and node 1
+for the current drive. Try the example below after installation.
+
+```python
+from rc_port_audit.ac import reduce_ac
+
+net = (3, [(1, 2, 2), (2, 3, 3), (3, 0, 50)], [(2, 0, "1e-13")])
+result = reduce_ac(net, [1, 3], hi=6_300_000_000, tol="0.10")
+assert result["status"] == "PASS" and result["net"][0] == 2
+```
+
+This checks the complex driving-point impedance over a band in rad/s.
+Keeping other pins distinct does not certify their voltage errors.
+See [the multiport check](AC.md#multiport-check) for small models.
+
+## DC reduction
 
 Short small resistors while limiting the cumulative loss in effective DC resistance
 between every pair of protected terminals. Each proposed merge is compared with
@@ -17,7 +37,7 @@ before trying either experimental filter.
 Python 3.10+, standard library at runtime.
 Install from this directory with `python -m pip install .`.
 
-## Example
+## DC example
 
 ```python
 from fractions import Fraction
@@ -35,7 +55,7 @@ Shorting 4 and 5 ohms uses 9% of the original 100 ohms.
 Shorting the next 6 would lose only 6/91 relative to the last step,
 but 15% relative to the original. The reducer refuses that short.
 
-## Contract
+## DC contract
 
 Use nodes 0 through n-1, lists of (u, v, positive value) in ohms and farads,
 and at least two distinct ports. The resistors must connect all nodes.

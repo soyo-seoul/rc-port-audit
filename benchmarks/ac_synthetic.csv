@@ -1,0 +1,11 @@
+source,index,nodes,ports,output,tries,status,method,exact,spice_max
+chain,0,100,2,2,1,PASS,tree,skipped,0.0069117451
+binary,1,100,2,2,1,PASS,tree,skipped,3.3466607e-05
+chain,2,1000,2,2,1,PASS,tree,skipped,0.0069754315
+binary,3,1000,2,2,1,PASS,tree,skipped,1.9332702e-06
+chain,4,10000,2,2,1,PASS,tree,skipped,0.0069817374
+chain64,5,10000,64,64,1,PASS,tree,skipped,1.759286e-06
+chain64-varied,6,10000,64,64,1,PASS,tree,skipped,1.7594045e-06
+binary,7,10000,2,2,1,PASS,tree,skipped,1.7773095e-07
+binary64,8,10000,64,112,1,PASS,tree,skipped,9.0067413e-09
+binary64-varied,9,10000,64,112,1,PASS,tree,skipped,9.9141562e-09

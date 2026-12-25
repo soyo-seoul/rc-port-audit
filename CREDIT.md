@@ -3,8 +3,8 @@
 **[soyo-seoul](https://github.com/soyo-seoul)** initiated and directed the
 project, chose the research and validation priorities, and authorized its
 release. Cite the versioned software and its benchmark results as
-*soyo-seoul, RC Port Audit, v0.1.0* with the
-[release URL](https://github.com/soyo-seoul/rc-port-audit/releases/tag/v0.1.0).
+*soyo-seoul, RC Port Audit, v0.2.0* with the
+[release URL](https://github.com/soyo-seoul/rc-port-audit/releases/tag/v0.2.0).
 
 This is AI-assisted research software. Gemini Neon and Claude Opus developed
 the implementations, mathematical arguments and cross-checks under project
@@ -19,6 +19,14 @@ port-resistance checker and reproducible experiments. Prior work on
 [rank-one updates](INCREMENTAL.md), [tree optimization](TREE.md) and
 [numerical verification](FILTERS.md) informed the scope. No claim of
 priority over the underlying mathematics is made.
+
+Version 0.2.0 adds an AC tree bound, a reduction controller with
+conservative fallback, exact small-network checks and a reproducible
+[AC comparison](AC.md). The local elimination rule adapts
+[Sheehan’s TICER](https://websrv.cecs.uci.edu/~papers/compendium94-03/papers/1999/iccad99/pdffiles/03d_1.pdf).
+Gemini developed the tree checker and Claude developed the controller.
+They reviewed each other’s proposals. Codex integrated the public API,
+simulator replay, tests and benchmark scripts.
 
 The [source manifest](benchmarks/sources.csv) credits the upstream designs.
 Download those inputs separately under their respective terms. The release
