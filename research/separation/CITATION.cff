@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite this note with its research tag."
+title: "When taking norms too early loses a uniform RC error bound"
+type: software
+authors:
+  - name: "soyo-seoul"
+version: "research-separation-v1"
+url: "https://github.com/soyo-seoul/rc-port-audit/releases/tag/research-separation-v1"
