@@ -22,7 +22,7 @@ def _num_frac(val: object, label: str, *, pos: bool = True) -> Fraction:
     if isinstance(val, bool) or not isinstance(val, (int, float, str, Decimal, Fraction)):
         raise ValueError(f"{label} must be real")
     try:
-        f = Fraction(str(val))
+        f = Fraction(val) if isinstance(val, (int, Fraction)) else Fraction(str(val))
     except (ValueError, ZeroDivisionError):
         raise ValueError(f"{label} must be finite") from None
     if pos and f <= _Z:

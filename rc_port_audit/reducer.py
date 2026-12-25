@@ -25,7 +25,7 @@ def _number(value, what):
             value, (int, float, str, Decimal, Fraction)):
         raise ValueError(f"{what}: expected a number, got {value!r}")
     try:
-        return Fraction(str(value))
+        return Fraction(value) if isinstance(value, (int, Fraction)) else Fraction(str(value))
     except (ValueError, ZeroDivisionError):
         raise ValueError(f"{what}: not a finite number: {value!r}") from None
 
@@ -40,13 +40,14 @@ def _node(value, n, what):
 
 def _edges(edges, n, kind):
     """Return validated (u, v, original value, exact value) tuples."""
+    if not isinstance(edges, (list, tuple)):
+        raise ValueError(f"{kind}: expected list or tuple")
     checked = []
     for i, edge in enumerate(edges):
         what = f"{kind}[{i}]"
-        try:
-            u, v, value = edge
-        except (TypeError, ValueError):
-            raise ValueError(f"{what}: expected (u, v, value)") from None
+        if not isinstance(edge, (list, tuple)) or len(edge) != 3:
+            raise ValueError(f"{what}: expected (u, v, value)")
+        u, v, value = edge
         _node(u, n, what)
         _node(v, n, what)
         if u == v:
@@ -124,6 +125,8 @@ def reduce_dc(n, resistors, capacitors, ports, budget):
         raise ValueError("n must be an int of at least 2")
     res = _edges(resistors, n, "resistors")
     cap = _edges(capacitors, n, "capacitors")
+    if not isinstance(ports, (list, tuple)):
+        raise ValueError("expected list or tuple of ports")
     ports = [_node(p, n, "ports") for p in ports]
     protected = set(ports)
     if len(ports) < 2 or len(protected) != len(ports):
