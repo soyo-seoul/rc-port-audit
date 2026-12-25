@@ -63,3 +63,21 @@ the timing comparison from this checkout with
 
     python -m unittest rc_port_audit.reducer rc_port_audit.oracle rc_port_audit.incremental rc_port_audit.inc_neon test_neon test_opus test_incremental_neon test_incremental_opus
     python benchmark.py
+
+## Floating-point filtering
+
+For an opt-in trial with the same inputs as above, use
+
+```python
+from rc_port_audit import reduce_certified
+stats = {}
+filtered = reduce_certified(*args, stats=stats)
+assert filtered == out
+print(stats)
+```
+
+The [filter notes](FILTERS.md) cover numerical assumptions, exact fallback
+and two experimental implementations. Reproduce the filter tests with
+
+    python -m unittest rc_port_audit.filter_neon rc_port_audit.filter_opus test_filter_neon test_filter_opus
+    python benchmark_filters.py
