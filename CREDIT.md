@@ -1,5 +1,7 @@
 # Authorship and scope
 
+[Research note 3](research/matrix/README.md) by [soyo-seoul](https://github.com/soyo-seoul) includes passive matrix certificates and 468 projection checks. [Cite this release](research/matrix/CITATION.cff).
+
 [Research note 2](research/residual/README.md) by [soyo-seoul](https://github.com/soyo-seoul) covers second-order multiport certificates and 162 SPEF nets. [Cite the research release](research/residual/CITATION.cff).
 
 **[soyo-seoul](https://github.com/soyo-seoul)** initiated and directed the
