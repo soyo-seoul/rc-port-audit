@@ -52,3 +52,14 @@ Includes 200 seeded small random networks and exact boundary tests.
 Audit verifies terminal behaviour. It does not prove that the stated
 resistor edits or the merge history produced the reduced network.
 The random integration test additionally compares resistor rewiring.
+
+## Incremental alternative
+
+Use `from rc_port_audit import reduce_incremental` and substitute
+`reduce_incremental(*args)` in the example. This opt-in method uses exact
+integer matrix updates and may be slower on heterogeneous resistance values.
+See the [proof and limitations](INCREMENTAL.md). Run the full suite and
+the timing comparison from this checkout with
+
+    python -m unittest rc_port_audit.reducer rc_port_audit.oracle rc_port_audit.incremental rc_port_audit.inc_neon test_neon test_opus test_incremental_neon test_incremental_opus
+    python benchmark.py
