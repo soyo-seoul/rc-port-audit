@@ -70,3 +70,8 @@ experiment. Only the two-sided elimination version is exported at package level.
 
 Gemini and Claude reviewed each other's work. Codex integrated changes
 and ran the tests. This is AI-assisted review without external peer review.
+
+A subsequent [rounding analysis](ENERGY.md) records the conditional bounds,
+the corrections from cross-review and the caller assumptions. Run
+`python -m unittest test_energy_bounds` for adversarial cases.
+The energy path remains experimental pending external review.
