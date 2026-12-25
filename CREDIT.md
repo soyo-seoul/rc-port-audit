@@ -1,5 +1,7 @@
 # Authorship and scope
 
+[Research note 2](research/residual/README.md) by [soyo-seoul](https://github.com/soyo-seoul) covers second-order multiport certificates and 162 SPEF nets. [Cite the research release](research/residual/CITATION.cff).
+
 **[soyo-seoul](https://github.com/soyo-seoul)** initiated and directed the
 project, chose the research and validation priorities, and authorized its
 release. Cite the versioned software and its benchmark results as

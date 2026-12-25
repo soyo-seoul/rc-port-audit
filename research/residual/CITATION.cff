@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite soyo-seoul and include the version and release URL."
+title: "RC Port Audit — Second-order multiport certificates"
+authors:
+  - name: "soyo-seoul"
+version: "research-residual-v1"
+repository-code: "https://github.com/soyo-seoul/rc-port-audit"
+url: "https://github.com/soyo-seoul/rc-port-audit/releases/tag/research-residual-v1"

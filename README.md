@@ -1,5 +1,7 @@
 # RC port audit
 
+[Research note 2](research/residual/README.md) by [soyo-seoul](https://github.com/soyo-seoul) covers second-order multiport certificates and 162 SPEF nets. [Cite the research release](research/residual/CITATION.cff).
+
 **[soyo-seoul](https://github.com/soyo-seoul) 쨌 [v0.2.0](https://github.com/soyo-seoul/rc-port-audit/releases/tag/v0.2.0)** 쨌 [Credit and scope](CREDIT.md) 쨌 [Citation](CITATION.cff)
 
 [Research note 1](research/separation/README.md) gives two multiport RC families, proofs and a standalone reproduction script. The installed package remains at v0.2.0.

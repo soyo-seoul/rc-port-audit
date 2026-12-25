@@ -1,0 +1,8 @@
+{
+  "vga_lcd": "https://raw.githubusercontent.com/OpenTimer/OpenTimer/cd0565fc7a720368e75751c717be92d76350ee8d/benchmark/vga_lcd/vga_lcd.spef",
+  "des_perf": "https://raw.githubusercontent.com/OpenTimer/OpenTimer/cd0565fc7a720368e75751c717be92d76350ee8d/benchmark/des_perf/des_perf.spef",
+  "aes_core": "https://raw.githubusercontent.com/OpenTimer/OpenTimer/cd0565fc7a720368e75751c717be92d76350ee8d/benchmark/aes_core/aes_core.spef",
+  "caravel_core": "https://raw.githubusercontent.com/efabless/caravel/27cbe49c90ba5362ad52c9968dd98e035c30c74f/signoff/caravel_core/openlane-signoff/spef/caravel_core.nom.spef",
+  "mgmt_core": "https://raw.githubusercontent.com/efabless/caravel_pico/1fc14b5c9a25cd0f4e46cdd02b8017dc3eae0d05/spef/mgmt_core.spef",
+  "RAM256": "https://raw.githubusercontent.com/efabless/caravel_mgmt_soc_litex/503eda0790085712ffef7f4ad8934c7daed3237f/signoff/RAM256/openlane-signoff/spef/RAM256.nom.spef"
+}
