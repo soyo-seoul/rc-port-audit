@@ -1,18 +1,37 @@
 # RC port audit
 
-[Research note 3](research/matrix/README.md) by [soyo-seoul](https://github.com/soyo-seoul) includes passive matrix certificates and 468 projection checks. [Cite this release](research/matrix/CITATION.cff).
+**[soyo-seoul](https://github.com/soyo-seoul) · [v0.2.0 release](https://github.com/soyo-seoul/rc-port-audit/releases/tag/v0.2.0) · [Credit and scope](CREDIT.md) · [Citation](CITATION.cff)**
 
-[Research note 2](research/residual/README.md) by [soyo-seoul](https://github.com/soyo-seoul) covers second-order multiport certificates and 162 SPEF nets. [Cite the research release](research/residual/CITATION.cff).
+Simplify a resistor-capacitor network and check how much the reduction
+changes its electrical response. Choose a DC terminal-pair budget or an
+AC impedance tolerance across a continuous frequency band.
 
-**[soyo-seoul](https://github.com/soyo-seoul) 쨌 [v0.2.0](https://github.com/soyo-seoul/rc-port-audit/releases/tag/v0.2.0)** 쨌 [Credit and scope](CREDIT.md) 쨌 [Citation](CITATION.cff)
+**What does PASS cover?** `reduce_ac` checks the driving-point impedance
+at node 1 only. Other protected pins stay distinct. To check simultaneous
+port excitations, use the [multiport check](AC.md#multiport-check).
 
-[Research note 1](research/separation/README.md) gives two multiport RC families, proofs and a standalone reproduction script. The installed package remains at v0.2.0.
+## AC example
 
-## New in 0.2.0
+The example removes one internal node and splits its capacitance between
+the remaining pins. The drive sees at most 10% relative impedance error
+from DC through 6.3 billion radians per second.
 
-[Continuous-band AC checks and automatic RC reduction](AC.md) add a
-separate AC interface. The AC model uses node 0 for ground and node 1
-for the current drive. Try the example below after installation.
+```text
+Before   1 ── 2 Ω ── 2 ── 3 Ω ── 3 ── 50 Ω ── ground
+                     │
+                   100 fF
+                     │
+                   ground
+
+After    1 ───────── 5 Ω ───────── 2 ── 50 Ω ── ground
+         │                         │
+       ≈60 fF                    ≈40 fF
+         │                         │
+       ground                    ground
+```
+
+The old pin 3 becomes pin 2. [Install from this checkout](#installation)
+and run the following example.
 
 ```python
 from rc_port_audit.ac import reduce_ac
@@ -22,9 +41,15 @@ result = reduce_ac(net, [1, 3], hi=6_300_000_000, tol="0.10")
 assert result["status"] == "PASS" and result["net"][0] == 2
 ```
 
-This checks the complex driving-point impedance over a band in rad/s.
-Keeping other pins distinct does not certify their voltage errors.
-See [the multiport check](AC.md#multiport-check) for small models.
+On the current branch, `result["scope"]` and `result["certificate"]["scope"]`
+both read `"driving-point"`. The v0.2.0 release predates these fields.
+See [AC assumptions and examples](AC.md).
+
+## Research notes
+
+- [Passive matrix certificates](research/matrix/README.md) include 468 projection checks. [Cite note 3](research/matrix/CITATION.cff).
+- [Second-order multiport certificates](research/residual/README.md) cover 162 SPEF nets. [Cite note 2](research/residual/CITATION.cff).
+- [Two multiport RC families](research/separation/README.md) include proofs and a reproduction script.
 
 ## DC reduction
 

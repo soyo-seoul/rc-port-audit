@@ -7,6 +7,15 @@ from benchmark_ac import synthetic
 
 
 class IntegrationTests(unittest.TestCase):
+    def test_reduction_scope_with_multiple_pins(self):
+        a = (3, [(1, 2, 2), (2, 3, 3), (3, 0, 50)], [(2, 0, "1e-13")])
+        for pins, status in [([1, 3], "PASS"), ([1, 2, 3], "IDENTITY_FALLBACK")]:
+            with self.subTest(pins=pins):
+                out = reduce_ac(a, pins, 6_300_000_000, "0.10")
+                self.assertEqual(out["status"], status)
+                self.assertEqual(out["scope"], "driving-point")
+                self.assertEqual(out["certificate"]["scope"], out["scope"])
+
     def test_random_trees_against_polynomial_oracle(self):
         rng = random.Random(512)
         fast_pass = 0

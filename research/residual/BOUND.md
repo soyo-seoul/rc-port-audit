@@ -10,7 +10,17 @@ Fix any band $[l, r] \subseteq [0, \text{hi}]$, center $w_0 \in [l, r]$, and hal
 **Lemma (Exact Centered Remainder & $K_l$-Ostrowski Bound).** For any grounded RC network with real symmetric M-matrix $G$ and diagonal $C \ge 0$, let $A_0 = G_{ii} + jw_0 C_i$, $A = G_{ii} + jw C_i$, and $H(w) = -A^{-1} G_{ip}$. From the exact identity $A^{-1} = A_0^{-1} - j\delta A_0^{-1} C_i A_0^{-1} - \delta^2 A_0^{-1} C_i A^{-1} C_i A_0^{-1}$:
 $$Y(w) = Y(w_0) + \delta Y'(w_0) + R(w; w_0), \qquad R(w; w_0) = \delta^2 H(w_0)^T C_i (G_{ii} + jw C_i)^{-1} C_i H(w_0).$$
 Define the real symmetric M-matrix $K_l = G_{ii} + \text{diag}(\Delta_{l,k})$ with $0 \le \Delta_{l,k} \le \sqrt{G_{ii,kk}^2 + l^2 C_k^2} - G_{ii,kk}$. For all $w \ge l$, $\mathcal{M}(G_{ii} + jw C_i) \ge K_l \ge G_{ii}$, so by Ostrowski's theorem $|(G_{ii} + jw C_i)^{-1}| \le K_l^{-1}$ entrywise. Thus, for all $w \in [l, r]$,
-Unlike the DC bound ($2r h M$), this remainder is **$O(h^2)$** and $K_l^{-1}$ decays as $O(1/l)$ at high frequency.
+
+$$|R(w; w_0)| \le \delta^2 M(w_0,l) \le h^2 M(w_0,l), \qquad M(w_0,l) := |H(w_0)|^T C_i K_l^{-1} C_i |H(w_0)|.$$
+
+These inequalities hold entrywise by the triangle inequality and inverse
+comparison above. Write $M_s$ for this nonnegative matrix evaluated on
+network $s \in \{a,b\}$ with its own $H$, $C_i$ and $K_l$.
+The centered remainder is **$O(h^2)$**. If every interior capacitance is
+positive and each $\Delta_{l,k}$ takes its stated upper endpoint, the
+smallest diagonal increment grows at least linearly for sufficiently
+large $l$, so $\|K_l^{-1}\|_2 = O(1/l)$. The general bound permits zero
+capacitances or zero increments and needs no such decay.
 
 **Theorem (Cancellation-Preserving Band Bounds).** Let $E_0 = E(w_0)$, $D_1 = Y_a'(w_0) - Y_b'(w_0)(I + E_0)$, $E_1 = E'(w_0) = Z_b(w_0) D_1$, $L_b = Z_b(w_0) Y_b'(w_0)$, and $\Delta_b(w) = Y_b(w) - Y_b(w_0)$. Left-multiplying by $Y_b(w)$ verifies two exact identities:
 $$E(w) - E_0 = Z_b(w)\big[\delta D_1 + R_a - R_b(I + E_0)\big],$$

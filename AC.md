@@ -11,7 +11,10 @@ node 1 and use the complex voltage there as Z. The automatic reducer expects
 one resistive load to ground, a connected resistor tree, and grounded
 capacitors. It protects the drive, load and user-specified pins.
 
-A PASS from reduce_ac certifies
+On the current branch, `reduce_ac` labels both the result and its
+certificate with `scope="driving-point"`, including identity fallbacks.
+The v0.2.0 release predates this label. Only a `PASS` indicates that a
+reduction was accepted. Its guarantee at node 1 is
 
     |Zreduced(jw) - Zoriginal(jw)| <= tol |Zoriginal(jw)|
 
